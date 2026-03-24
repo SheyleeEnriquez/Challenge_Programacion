@@ -1,0 +1,27 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# XAMPP / PHP temp
+*.cache
+*.tmp
+
+# Archivos sensibles
+.env
+
+# Uploads 
+public/uploads/
+
+# IDE
+.vscode/
+.idea/
+
+# Composer
+vendor/
+
+# Mac
+.AppleDouble
+.LSOverride

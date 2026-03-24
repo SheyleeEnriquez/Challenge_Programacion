@@ -1,0 +1,75 @@
+<div class="mod-wrapper">
+    <div class="mod-header">Módulo de Empleados</div>
+
+    <div class="mod-body">
+        <div class="search-row">
+            <div class="search-field">
+                <label class="search-label">Nombre</label>
+                <input type="text" class="search-input" ng-model="filters.name"
+                    placeholder="Ingrese nombre..." ng-keyup="$event.keyCode==13 && search()">
+            </div>
+            <div class="search-field">
+                <label class="search-label">Codigo Empleado</label>
+                <input type="text" class="search-input" ng-model="filters.code"
+                    placeholder="Ej. 00001" ng-keyup="$event.keyCode==13 && search()">
+            </div>
+            <button class="btn-buscar" ng-click="search()">BUSCAR</button>
+        </div>
+
+        <div ng-include="'views/partials/mensajes.html'"></div>
+
+        <div class="table-wrap">
+            <div ng-if="loading" class="loading-row">Cargando empleados...</div>
+
+            <table ng-if="!loading" class="emp-table">
+                <thead>
+                    <tr>
+                        <th class="sortable" ng-click="setSort('nombre_completo')">
+                            Nombre <span class="sort-arrow">{{ sortColumn === 'nombre_completo' ? (sortReverse ? '↓' : '↑') : '↕' }}</span>
+                        </th>
+                        <th class="sortable" ng-click="setSort('codigo_empleado')">
+                            Codigo <span class="sort-arrow">{{ sortColumn === 'codigo_empleado' ? (sortReverse ? '↓' : '↑') : '↕' }}</span>
+                        </th>
+                        <th class="sortable" ng-click="setSort('estado_laboral_texto')">
+                            Estado <span class="sort-arrow">{{ sortColumn === 'estado_laboral_texto' ? (sortReverse ? '↓' : '↑') : '↕' }}</span>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr
+                        ng-repeat="emp in (empleados | orderBy:sortColumn:sortReverse | limitTo:20) track by emp.id_empleado"
+                        ng-click="goToEdit(emp.id_empleado)"
+                        class="emp-row"
+                        ng-class="{ 'row-vigente': emp.estado_laboral_texto === 'VIGENTE' }"
+                    >
+                        <td>{{ emp.nombre_completo }}</td>
+                        <td class="mono-text">{{ emp.codigo_empleado }}</td>
+                        <td>
+                            <span class="estado-badge"
+                                ng-class="{
+                                    'badge-vigente':  emp.estado_laboral === 1,
+                                    'badge-retirado': emp.estado_laboral === 9
+                                }">
+                                {{ emp.estado_laboral }} {{ emp.estado_laboral_texto }}
+                            </span>
+                        </td>
+                    </tr>
+                    <tr ng-if="empleados.length === 0">
+                        <td colspan="3" class="empty-row">No se encontraron empleados.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer-note" ng-if="!loading && empleados.length > 0">
+            Únicamente se están desplegando los primeros 20 registros, si no encuentra la información
+            deseada por favor utilice los filtros de la parte superior.
+        </div>
+
+        <div class="footer-actions">
+            <button class="btn-action btn-crear" ng-click="goToCreate()">Crear</button>
+            <a href="#/reporte" class="btn-action btn-reporte">Reporte</a>
+            <button class="btn-action btn-salir" ng-click="confirmSalir()">Salir</button>
+        </div>
+    </div>
+</div>

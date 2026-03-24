@@ -1,0 +1,8 @@
+<div ng-if="alert.message"
+    class="alert alert-{{ alert.type }} alert-dismissible fade show"
+    role="alert">
+    {{ alert.message }}
+    <button type="button" class="close" ng-click="alert.message = ''">
+        <span>&times;</span>
+    </button>
+</div>

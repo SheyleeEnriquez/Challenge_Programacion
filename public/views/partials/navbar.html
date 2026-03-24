@@ -1,0 +1,37 @@
+<nav class="navbar navbar-expand-lg navbar-light" ng-controller="NavbarController">
+
+    <div class="sidebar-overlay" ng-class="{ 'active': menuOpen }" ng-click="toggleMenu()"></div>
+
+    <div class="sidebar" ng-class="{ 'sidebar-open': menuOpen }">
+        <div class="sidebar-header">
+            <span>Menú</span>
+            <button class="sidebar-close" ng-click="toggleMenu()">&#10005;</button>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="#/empleados"       ng-click="toggleMenu()">Empleados</a></li>
+            <li><a href="#/empleados/nuevo" ng-click="toggleMenu()">Nuevo</a></li>
+            <li><a href="#/reporte"         ng-click="toggleMenu()">Reporte</a></li>
+        </ul>
+    </div>
+
+    <a class="navbar-brand" href="#/empleados">Challenge de Programación</a>
+
+    <button class="navbar-toggler" type="button" ng-click="toggleMenu()">
+        <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse">
+        <ul class="navbar-nav ml-auto">
+            <li class="nav-item">
+                <a class="nav-link" href="#/empleados">Empleados</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#/empleados/nuevo">Nuevo</a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" href="#/reporte">Reporte</a>
+            </li>
+        </ul>
+    </div>
+
+</nav>

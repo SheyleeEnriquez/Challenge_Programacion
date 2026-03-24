@@ -1,0 +1,294 @@
+<div class="mod-wrapper">
+    <div class="mod-header">Módulo de Empleados</div>
+    <div class="mod-title">CREAR EMPLEADO NUEVO</div>
+
+    <div class="mod-body">
+        <div ng-include="'views/partials/mensajes.html'"></div>
+
+        <div ng-if="loading" class="loading-row">Cargando información del empleado...</div>
+
+        <form name="employeeForm" novalidate ng-submit="save(employeeForm)" ng-if="!loading">
+
+            <!-- TABS -->
+            <div class="form-tabs">
+                <button type="button"
+                    class="form-tab"
+                    ng-class="{ 'tab-active': activeTab === 'personal' }"
+                    ng-click="setTab('personal')">
+                    Datos Personales
+                </button>
+                <button type="button"
+                    class="form-tab"
+                    ng-class="{ 'tab-active': activeTab === 'laboral' }"
+                    ng-click="setTab('laboral')">
+                    Datos Laborales
+                </button>
+            </div>
+
+            <!-- TAB: DATOS PERSONALES -->
+            <div ng-show="activeTab === 'personal'">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Nombres</label>
+                        <input type="text" class="form-input"
+                            name="nombres"
+                            ng-model="formData.nombres"
+                            ng-pattern="/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'nombres') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'nombres')">
+                            {{ getFieldMessage(employeeForm, 'nombres', 'Nombres') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Apellidos</label>
+                        <input type="text" class="form-input"
+                            name="apellidos"
+                            ng-model="formData.apellidos"
+                            ng-pattern="/^[a-zA-ZáéíóúÁÉÍÓÚüÜñÑ\s]+$/"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'apellidos') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'apellidos')">
+                            {{ getFieldMessage(employeeForm, 'apellidos', 'Apellidos') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cédula: <span class="label-hint"></span></label>
+                        <input type="text" class="form-input"
+                            name="cedula"
+                            ng-model="formData.cedula"
+                            ng-pattern="/^\d{10}$/"
+                            maxlength="10"
+                            placeholder="0000000000"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'cedula') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'cedula')">
+                            {{ getFieldMessage(employeeForm, 'cedula', 'Cédula') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Provincia</label>
+                        <select class="form-select"
+                            name="id_provincia"
+                            ng-model="formData.id_provincia"
+                            ng-options="p.id_provincia as p.nombre_provincia for p in provincias"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'id_provincia') }"
+                            required>
+                            <option value="">Escoja una provincia...</option>
+                        </select>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'id_provincia')">
+                            {{ getFieldMessage(employeeForm, 'id_provincia', 'Provincia') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Fecha de Nacimiento</label>
+                        <input type="date" class="form-input"
+                            name="fecha_nacimiento"
+                            ng-model="formData.fecha_nacimiento"
+                            max="{{ maxBirthDate }}"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'fecha_nacimiento') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'fecha_nacimiento')">
+                            {{ getFieldMessage(employeeForm, 'fecha_nacimiento', 'Fecha de Nacimiento') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Email: <span class="label-hint"></span></label>
+                        <input type="email" class="form-input"
+                            name="email"
+                            ng-model="formData.email"
+                            placeholder="correo-personal@email.com"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'email') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'email')">
+                            {{ getFieldMessage(employeeForm, 'email', 'Email') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Teléfono</label>
+                        <input type="text" class="form-input"
+                            name="telefono"
+                            ng-model="formData.telefono"
+                            ng-pattern="/^\d+$/"
+                            placeholder="0900000000"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'telefono') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'telefono')">
+                            {{ getFieldMessage(employeeForm, 'telefono', 'Teléfono') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label class="form-label">Observaciones:</label>
+                        <textarea class="form-textarea" rows="3"
+                            name="observaciones"
+                            ng-model="formData.observaciones"
+                            placeholder="Comentario u observación referente a la ficha personal">
+                        </textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Fotografía:</label>
+                        <div class="foto-area">
+                            <div class="foto-preview">
+                                <img ng-if="fotoPreview" ng-src="{{ fotoPreview }}" alt="Foto empleado">
+                                <span ng-if="!fotoPreview" class="foto-icon">&#128100;</span>
+                            </div>
+                            <div>
+                                <input
+                                    type="file"
+                                    id="fotoInput"
+                                    file-model="fotoFile"
+                                    on-file-change="onFotoChange($file)"
+                                    accept=".jpg,.jpeg,.png"
+                                    style="display:none"
+                                >
+                                <button type="button" class="btn-cargar"
+                                    ng-click="triggerFotoInput()">
+                                    Cargar Imagen
+                                </button>
+                                <p class="foto-hint">JPG o PNG, máx. 2MB</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="footer-actions">
+                    <button type="button" class="btn-action btn-continuar" ng-click="continuar(employeeForm)">
+                        Continuar
+                    </button>
+                    <a href="#/reporte" class="btn-action btn-reporte">Reporte</a>
+                    <button type="button" class="btn-action btn-salir" ng-click="goBack()">Salir</button>
+                </div>
+            </div>
+
+            <!-- TAB: DATOS LABORALES -->
+            <div ng-show="activeTab === 'laboral'">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label class="form-label">Fecha de Ingreso</label>
+                        <input type="date" class="form-input"
+                            name="fecha_ingreso"
+                            ng-model="formData.fecha_ingreso"
+                            min="{{ minIngresoDate }}"
+                            max="{{ maxIngresoDate }}"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'fecha_ingreso') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'fecha_ingreso')">
+                            {{ getFieldMessage(employeeForm, 'fecha_ingreso', 'Fecha de Ingreso') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Cargo</label>
+                        <input type="text" class="form-input"
+                            name="cargo"
+                            ng-model="formData.cargo"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'cargo') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'cargo')">
+                            {{ getFieldMessage(employeeForm, 'cargo', 'Cargo') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Departamento:</label>
+                        <input type="text" class="form-input"
+                            name="departamento"
+                            ng-model="formData.departamento"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'departamento') }"
+                            required>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'departamento')">
+                            {{ getFieldMessage(employeeForm, 'departamento', 'Departamento') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Provincia:</label>
+                        <select class="form-select"
+                            name="id_provincia_laboral"
+                            ng-model="formData.id_provincia_laboral"
+                            ng-options="p.id_provincia as p.nombre_provincia for p in provincias"
+                            ng-class="{ 'input-error': hasInputError(employeeForm, 'id_provincia_laboral') }"
+                            required>
+                            <option value="">Escoja una provincia...</option>
+                        </select>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'id_provincia_laboral')">
+                            {{ getFieldMessage(employeeForm, 'id_provincia_laboral', 'Provincia laboral') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Sueldo:</label>
+                        <div class="sueldo-row">
+                            <input type="number" class="form-input sueldo-input"
+                                name="sueldo"
+                                ng-model="formData.sueldo"
+                                min="0"
+                                step="0.01"
+                                placeholder="530.00"
+                                ng-class="{ 'input-error': hasInputError(employeeForm, 'sueldo') }"
+                                required>
+                            <span class="sueldo-currency">USD</span>
+                        </div>
+                        <span class="field-error" ng-if="hasInputError(employeeForm, 'sueldo')">
+                            {{ getFieldMessage(employeeForm, 'sueldo', 'Sueldo') }}
+                        </span>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Jornada Parcial</label>
+                        <div class="radio-group">
+                            <label class="radio-option">
+                                <input type="radio" name="jornada_parcial"
+                                    ng-model="formData.jornada_parcial" value="1">
+                                <span>Si</span>
+                            </label>
+                            <label class="radio-option">
+                                <input type="radio" name="jornada_parcial"
+                                    ng-model="formData.jornada_parcial" value="0">
+                                <span>No</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" ng-if="isEdit">
+                        <label class="form-label">Estado Laboral</label>
+                        <select
+                            class="form-select"
+                            name="estado_laboral"
+                            ng-model="formData.estado_laboral"
+                        >
+                            <option ng-value="1">VIGENTE</option>
+                            <option ng-value="9">RETIRADO</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group form-group-full">
+                        <label class="form-label">Observaciones:</label>
+                        <textarea class="form-textarea" rows="3"
+                            name="observaciones_laborales"
+                            ng-model="formData.observaciones_laborales"
+                            placeholder="Comentario u observación referente a LA FICHA LABORAL">
+                        </textarea>
+                    </div>
+                </div>
+
+                <div class="footer-actions">
+                    <button type="submit" class="btn-action btn-guardar" ng-disabled="saving">
+                        {{ saving ? 'Guardando...' : 'Guardar' }}
+                    </button>
+                    <a href="#/reporte" class="btn-action btn-reporte">Reporte</a>
+                    <button type="button" class="btn-action btn-salir" ng-click="goBack()">Salir</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+</div>

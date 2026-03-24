@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" ng-app="employeeApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenge</title>
+
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css"
+    >
+
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    <div ng-include="'views/partials/navbar.html'"></div>
+
+    <main class="container py-4">
+        <div ng-view></div>
+    </main>
+
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/routes.js"></script>
+
+    <script src="assets/js/services/provincia.service.js"></script>
+    <script src="assets/js/services/empleado.service.js"></script>
+
+    <script src="assets/js/controllers/empleado-list.controller.js"></script>
+    <script src="assets/js/controllers/empleado-form.controller.js"></script>
+    <script src="assets/js/controllers/reporte.controller.js"></script>
+
+    <script src="assets/js/directives/file-model.directive.js"></script>
+    <script src="assets/js/controllers/navbar.controller.js"></script>
+</body>
+</html>

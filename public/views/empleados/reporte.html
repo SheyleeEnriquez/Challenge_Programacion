@@ -1,0 +1,84 @@
+<div class="mod-wrapper">
+    <div class="mod-header">Módulo de Empleados</div>
+    <div class="mod-title">REPORTE EMPLEADO</div>
+
+    <div class="mod-body">
+        <div ng-include="'views/partials/mensajes.html'"></div>
+
+        <div class="report-meta">
+            <div class="report-meta-item">
+                <span class="report-meta-label">Empresa:</span>
+                <span>Provedatos del Ecuador S.A.</span>
+            </div>
+            <div class="report-meta-item">
+                <span class="report-meta-label">Fecha:</span>
+                <span>{{ today }}</span>
+            </div>
+            <div class="report-meta-item">
+                <span class="report-meta-label">Total registros:</span>
+                <span>{{ empleados.length }}</span>
+            </div>
+        </div>
+
+        <div class="filter-row">
+            <input type="text" class="search-input" ng-model="quickSearch"
+                placeholder="Búsqueda rápida en el reporte...">
+        </div>
+
+        <div ng-if="loading" class="loading-row">Cargando reporte...</div>
+
+        <div ng-if="!loading" class="table-wrap">
+            <table class="emp-table emp-table-full">
+                <thead>
+                    <tr>
+                        <th class="sortable" ng-click="setSort('nombre_completo')">NOMBRE <span class="sort-arrow">{{ sortColumn==='nombre_completo'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('cedula')">CÉDULA <span class="sort-arrow">{{ sortColumn==='cedula'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('cargo')">CARGO <span class="sort-arrow">{{ sortColumn==='cargo'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('departamento')">DEPARTAMENTO <span class="sort-arrow">{{ sortColumn==='departamento'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('provincia_personal')">PROVINCIA <span class="sort-arrow">{{ sortColumn==='provincia_personal'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('sueldo')">SUELDO <span class="sort-arrow">{{ sortColumn==='sueldo'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('fecha_ingreso')">F. INGRESO <span class="sort-arrow">{{ sortColumn==='fecha_ingreso'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('estado_aprobacion')">APROBACIÓN <span class="sort-arrow">{{ sortColumn==='estado_aprobacion'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                        <th class="sortable" ng-click="setSort('estado_laboral_texto')">ESTADO <span class="sort-arrow">{{ sortColumn==='estado_laboral_texto'?(sortReverse?'↓':'↑'):'↕' }}</span></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr
+                        ng-repeat="emp in empleados | filter:quickSearch | orderBy:sortColumn:sortReverse track by emp.id_empleado"
+                        ng-class="{ 'row-vigente': emp.estado_laboral === 1 }"
+                    >
+                        <td style="font-weight:500;white-space:nowrap">{{ emp.nombre_completo }}</td>
+                        <td class="mono-text">{{ emp.cedula }}</td>
+                        <td>{{ emp.cargo }}</td>
+                        <td>{{ emp.departamento }}</td>
+                        <td>{{ emp.provincia_personal }}</td>
+                        <td class="mono-text">{{ emp.sueldo | currency:'$ ' }}</td>
+                        <td class="mono-text">{{ emp.fecha_ingreso }}</td>
+                        <td>
+                            <span class="estado-badge"
+                                ng-class="{
+                                    'badge-pendiente': emp.estado_aprobacion === 'PENDIENTE',
+                                    'badge-aprobado':  emp.estado_aprobacion === 'APROBADO',
+                                    'badge-rechazado': emp.estado_aprobacion === 'RECHAZADO'
+                                }">{{ emp.estado_aprobacion }}</span>
+                        </td>
+                        <td>
+                            <span class="estado-badge"
+                                ng-class="{
+                                    'badge-vigente':  emp.estado_laboral === 1,
+                                    'badge-retirado': emp.estado_laboral === 9
+                                }">{{ emp.estado_laboral }} {{ emp.estado_laboral_texto }}</span>
+                        </td>
+                    </tr>
+                    <tr ng-if="(empleados | filter:quickSearch).length === 0">
+                        <td colspan="9" class="empty-row">No se encontraron registros.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="footer-actions">
+            <a href="#/empleados" class="btn-action btn-salir">Salir</a>
+        </div>
+    </div>
+</div>
